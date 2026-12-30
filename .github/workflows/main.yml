@@ -5,7 +5,7 @@ on:
   push:
     paths:
       - 'Ekan7hPrank-AndroidStudio-Project.zip'
-      - '.github/workflows/android-apk.yml'
+      - '.github/workflows/main.yml'
 
 permissions:
   contents: read
@@ -21,16 +21,11 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Set up Java 17
+      - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
-
-      - name: Set up Gradle 8.9
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
+          java-version: 17
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
