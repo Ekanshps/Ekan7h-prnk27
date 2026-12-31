@@ -5,7 +5,7 @@ on:
   push:
     paths:
       - 'Ekan7hPrank-AndroidStudio-Project.zip'
-      - '.github/workflows/android-apk.yml'
+      - '.github/workflows/main.yml'
 
 permissions:
   contents: read
@@ -17,12 +17,13 @@ jobs:
   build-apk:
     name: Build Android APK
     runs-on: ubuntu-latest
+
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
       - name: Set up Java 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
